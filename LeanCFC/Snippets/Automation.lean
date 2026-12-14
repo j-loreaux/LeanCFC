@@ -5,9 +5,10 @@ local notation "σₙ" => quasispectrum
 namespace LeanCFC
 
 theorem cfcₙ_map_quasispectrum {R A : Type*} {p : A → Prop} [CommSemiring R]
-    [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R]
-    [NonUnitalRing A] [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A]
-    [SMulCommClass R A A] [instCFCₙ : NonUnitalContinuousFunctionalCalculus R A p]
+    [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
+    [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A]
+    [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
+    [instCFCₙ : NonUnitalContinuousFunctionalCalculus R A p]
     (f : R → R) (a : A) (hf : ContinuousOn f (σₙ R a) := by cfc_cont_tac)
     (hf0 : f 0 = 0 := by cfc_zero_tac) (ha : p a := by cfc_tac) :
     σₙ R (cfcₙ f a) = f '' σₙ R a := by

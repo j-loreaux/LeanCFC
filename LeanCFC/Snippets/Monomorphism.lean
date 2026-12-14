@@ -260,7 +260,8 @@ version which is general enough to unify. -/
 example {a : A} [IsStarNormal a] [Nontrivial A] (f : C(spectrum ℂ (a ^ 3), ℂ)) :
     cfcMono ((-a) ^ 3) (f.comp
       ⟨Subtype.coind (- · : spectrum ℂ ((-a) ^ 3) → ℂ)
-        (by simp [Odd.neg_pow (n := 3) (by decide), ← spectrum.neg_eq]), by fun_prop⟩) =
+        (by simp [Odd.neg_pow (n := 3) (by decide), ← spectrum.neg_eq]),
+        by fun_prop⟩) =
     cfcMono (a ^ 3) f := by
   rw [← cfcMono_map_neg' f]
   convert (cfcMono_congr_apply ?_ _).symm using 2
@@ -270,7 +271,8 @@ example {a : A} [IsStarNormal a] [Nontrivial A] (f : C(spectrum ℂ (a ^ 3), ℂ
 
 /- For comparison, here is the exact same theorem using our approach. Note the simplicity of
 both the statement and the proof. -/
-example {a : A} [IsStarNormal a] (f : ℂ → ℂ) (hf : ContinuousOn f (spectrum ℂ (a ^ 3))) :
+example {a : A} [IsStarNormal a] (f : ℂ → ℂ)
+    (hf : ContinuousOn f (spectrum ℂ (a ^ 3))) :
     cfc (fun x ↦ f (-x)) ((-a) ^ 3) = cfc f (a ^ 3) := by
   rwa [Odd.neg_pow (by decide), cfc_map_neg']
 
@@ -289,11 +291,14 @@ right-hand side of those lemmas which are generic enough to match. We effectivel
 and more complexity to the goal state until we finally collapse it at the end of the proof.
 See, for example, the goal state prior to `congr! 1`. -/
 example {a : A} [IsStarNormal a] (f : C(spectrum ℂ ((-star a) ^ 3), ℂ)) :
-    haveI h₁ (x : spectrum ℂ ((-a) ^ 3)) : star ↑x ∈ spectrum ℂ ((-star a) ^ 3) := by
+    haveI h₁ (x : spectrum ℂ ((-a) ^ 3)) : star ↑x ∈ spectrum ℂ ((-star a) ^ 3)
+    := by
       simp only [← star_neg, ← star_pow, spectrum.map_star, Set.star_mem_star]
       exact x.2
-    haveI h₂ (x : spectrum ℂ (star a ^ 3)) : -↑x ∈ spectrum ℂ ((-star a) ^ 3) := by
-      simp only [Odd.neg_pow (n := 3) (by decide), ← spectrum.neg_eq, Set.neg_mem_neg]
+    haveI h₂ (x : spectrum ℂ (star a ^ 3)) : -↑x ∈ spectrum ℂ ((-star a) ^ 3)
+    := by
+      simp only
+      [Odd.neg_pow (n := 3) (by decide), ← spectrum.neg_eq, Set.neg_mem_neg]
       exact x.2
     cfcMono ((-a) ^ 3) (f.comp
       ⟨Subtype.coind (star · : spectrum ℂ ((-a) ^ 3) → ℂ) h₁, by fun_prop⟩) =
@@ -308,15 +313,16 @@ example {a : A} [IsStarNormal a] (f : C(spectrum ℂ ((-star a) ^ 3), ℂ)) :
   simp [Subtype.coind, Homeomorph.setCongr]
 
 /- For comparison, in our approach, the statement of the above is trivial.
-Note that the proofs of `h₁` and `h₂` in the *statement* of the previous version now appear
-(and simpler!) in the *proof* of this result. Notice also that all the extraneous bits from
-the previous proof are absent. -/
+Note that the proofs of `h₁` and `h₂` in the *statement* of the previous version
+now appear (and simpler!) in the *proof* of this result. Notice also that all
+the extraneous bits from the previous proof are absent. -/
 example {a : A} [IsStarNormal a] (f : ℂ → ℂ)
     (hf : ContinuousOn f (spectrum ℂ ((-star a) ^ 3))) :
     cfc (fun x ↦ f (star x)) ((-a) ^ 3) = cfc (fun x ↦ f (-x)) (star a ^ 3) := by
   rw [cfc_comp_star (hf := ?hf₁), cfc_comp_neg (hf := ?hf₂)]
   case hf₁ => rwa [Set.image_star, ← spectrum.map_star, star_pow, star_neg]
-  case hf₂ => rwa [Set.image_neg_eq_neg, spectrum.neg_eq, ← Odd.neg_pow (by decide)]
+  case hf₂ => rwa [Set.image_neg_eq_neg, spectrum.neg_eq, ← Odd.neg_pow
+  (by decide)]
   simp [Odd.neg_pow (n := 3) (by decide)]
 
 /- If `f` happens to be globally continuous, then the statement of the previous result in the

@@ -13,7 +13,8 @@ def cfc (f : ℂ → ℂ) (a : A) : A :=
     continuousFunctionalCalculus a ⟨(spectrum ℂ a).restrict f, h.2⟩
   else 0
 
-lemma cfc_def {f : ℂ → ℂ} {a : A} [ha : IsStarNormal a] (hf : ContinuousOn f (spectrum ℂ a)) :
+lemma cfc_def {f : ℂ → ℂ} {a : A} [ha : IsStarNormal a]
+    (hf : ContinuousOn f (spectrum ℂ a)) :
     cfc f a = continuousFunctionalCalculus a ⟨_, hf.restrict⟩ := by
   rw [continuousOn_iff_continuous_restrict] at hf
   simp [cfc, ha, hf]
@@ -80,7 +81,8 @@ lemma spectrum_cfc {f : ℂ → ℂ} {a : A} [ha : IsStarNormal a]
   sorry
 
 lemma cfc_comp {f g : ℂ → ℂ} {a : A} [ha : IsStarNormal a]
-    (hg : ContinuousOn g (f '' spectrum ℂ a)) (hf : ContinuousOn f (spectrum ℂ a)) :
+    (hg : ContinuousOn g (f '' spectrum ℂ a))
+    (hf : ContinuousOn f (spectrum ℂ a)) :
     cfc (g ∘ f) a = cfc g (cfc f a) := by
   sorry
 
@@ -89,8 +91,8 @@ lemma cfc_comp_neg {f : ℂ → ℂ} {a : A} [ha : IsStarNormal a]
     cfc f (-a) = cfc (fun x ↦ f (-x)) a := by
   rw [← Set.image_neg_eq_neg] at hf
   change ContinuousOn f ((-id) '' spectrum ℂ a) at hf
-  rw [← cfc_id a, ← cfc_neg continuousOn_id, ← cfc_comp hf (by exact continuousOn_neg),
-      cfc_id]
+  rw [← cfc_id a, ← cfc_neg continuousOn_id,
+  ← cfc_comp hf (by exact continuousOn_neg), cfc_id]
   rfl
 
 example {a : A} {f g h : ℂ → ℂ}

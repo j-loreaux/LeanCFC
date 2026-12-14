@@ -67,7 +67,8 @@ H : (continuousFunctionalCalculus a) (ContinuousMap.restrict (spectrum ℂ a) f)
 ⊢ (continuousFunctionalCalculus b) (ContinuousMap.restrict (spectrum ℂ b) f) = 0
 -/
 #guard_msgs in
-example {a b : A} [ha : IsStarNormal a] [hb : IsStarNormal b] (hab : a = b) {f : C(ℂ, ℂ)}
+example {a b : A} [ha : IsStarNormal a] [hb : IsStarNormal b] (hab : a = b)
+    {f : C(ℂ, ℂ)}
     (H : continuousFunctionalCalculus a (f.restrict (spectrum ℂ a)) = 0) :
     continuousFunctionalCalculus b (f.restrict (spectrum ℂ b)) = 0 := by
   rw [hab] at H -- "motive is not type correct" because of `IsStarNormal a`
@@ -100,7 +101,8 @@ H : (continuousFunctionalCalculus a) f = 0
 ⊢ (continuousFunctionalCalculus b) (cast ⋯ f) = 0
 -/
 #guard_msgs in
-example {B : Type*} [CommCStarAlgebra B] {a b : B} (hab : a = b) {f : C(spectrum ℂ a, ℂ)}
+example {B : Type*} [CommCStarAlgebra B] {a b : B} (hab : a = b)
+    {f : C(spectrum ℂ a, ℂ)}
     (H : continuousFunctionalCalculus a f = 0) :
     continuousFunctionalCalculus b (cast (by rw [hab]) f) = 0 := by
   rw [hab] at H -- "motive is not type correct" because of `spectrum ℂ a`

@@ -26,8 +26,8 @@ lemma cfc_comp {R A : Type*} (p : outParam (A → Prop))
   · exact fun _ ↦ rfl
 
 class ContinuousMap.UniqueHom (R A : Type*) [CommSemiring R] [StarRing R]
-    [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A]
-    [TopologicalSpace A] [Algebra R A] : Prop where
+    [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A]
+    [StarRing A] [TopologicalSpace A] [Algebra R A] : Prop where
   eq_of_continuous_of_map_id (s : Set R) [CompactSpace s]
     (φ ψ : C(s, R) →⋆ₐ[R] A) (hφ : Continuous φ) (hψ : Continuous ψ)
     (h : φ (.restrict s <| .id R) = ψ (.restrict s <| .id R)) :

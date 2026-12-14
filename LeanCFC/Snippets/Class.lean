@@ -17,9 +17,10 @@ open StarAlgebra elemental in
 class ContinuousFunctionalCalculus (R A : Type*) [CStarAlgebra A]
     [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
     [ContinuousStar R] [Algebra R A] [StarModule R A] (a : A) where
-  /-- The ⋆-isomorphism underlying the continuous functional calculus for `a : A`. -/
+  /-- The ⋆-isomorphism underlying the continuous functional calculus
+  for `a : A`. -/
   toStarAlgEquiv : C(spectrum R a, R) ≃⋆ₐ[R] StarAlgebra.elemental R a
-  /-- The ⋆-isommorphism sends the identity function on `spectrum R a` to `a`. -/
+  /-- The ⋆-isomorphism sends the identity function on `spectrum R a` to `a`. -/
   map_id : toStarAlgEquiv (.restrict (spectrum R a) (.id R)) = ⟨a, self_mem R a⟩
 
 end Naive
@@ -31,7 +32,8 @@ open Topology in
 class ContinuousFunctionalCalculus (R A : Type*) [CStarAlgebra A]
     [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
     [ContinuousStar R] [Algebra R A] (a : A) where
-  /-- The ⋆-homomorphism underlying the continuous functional calculus for `a : A`. -/
+  /-- The ⋆-homomorphism underlying the continuous functional calculus
+  for `a : A`. -/
   toStarAlgHom : C(spectrum R a, R) →⋆ₐ[R] A
   /-- The ⋆-homomorphism sends the identity function on `spectrum R a` to `a`. -/
   map_id : toStarAlgHom (.restrict (spectrum R a) (.id R)) = a
@@ -54,7 +56,8 @@ class ContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → Type*))
   closedEmbedding {a} (ha : p a) : IsClosedEmbedding (toStarAlgHom ha)
   map_spectrum {a} (ha : p a) (f : C(spectrum R a, R)) :
     spectrum R (toStarAlgHom ha f) = Set.range f
-  predicate_preserving {a} (ha : p a) (f : C(spectrum R a, R)) : p (toStarAlgHom ha f)
+  predicate_preserving {a} (ha : p a) (f : C(spectrum R a, R)) :
+    p (toStarAlgHom ha f)
 
 end BundledPredicate
 
@@ -63,13 +66,15 @@ namespace RemoveCStarAlgebra
 open Topology in
 class ContinuousFunctionalCalculus (R A : Type*) (p : outParam (A → Type*))
     [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R]
-    [ContinuousStar R] [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A] where
+    [ContinuousStar R] [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A]
+    where
   toStarAlgHom {a} (ha : p a) : C(spectrum R a, R) →⋆ₐ[R] A
   map_id {a} (ha : p a) : toStarAlgHom ha (.restrict (spectrum R a) (.id R)) = a
   closedEmbedding {a} (ha : p a) : IsClosedEmbedding (toStarAlgHom ha)
   map_spectrum {a} (ha : p a) (f : C(spectrum R a, R)) :
     spectrum R (toStarAlgHom ha f) = Set.range f
-  predicate_preserving {a} (ha : p a) (f : C(spectrum R a, R)) : p (toStarAlgHom ha f)
+  predicate_preserving {a} (ha : p a) (f : C(spectrum R a, R)) :
+    p (toStarAlgHom ha f)
 
 end RemoveCStarAlgebra
 
